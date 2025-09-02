@@ -1,0 +1,27 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Leer archivo CSV
+archivo = "temperaturas.csv"  # nombre del archivo
+datos = pd.read_csv(archivo)
+
+# Verificar datos
+print("Primeras filas del archivo:")
+print(datos.head())
+
+# Graficar
+plt.figure(figsize=(8, 5))
+plt.plot(
+    datos['Tiempo'],              # Eje X: Tiempo
+    datos['Luz'],                 # Eje Y: Luz
+    marker='^',                   # Marcador triángulo
+    linestyle='-',                # Línea continua
+    color='m'                     # Color morado
+)
+
+plt.title("Gráfico de Luz vs Tiempo", fontname='Comic Sans MS', fontsize=14)
+plt.xlabel("Tiempo (s)", fontname='Comic Sans MS', fontsize=12)
+plt.ylabel("Luz", fontname='Comic Sans MS', fontsize=12)
+plt.grid(True)
+plt.tight_layout()
+plt.show()
